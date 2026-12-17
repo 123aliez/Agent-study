@@ -23,6 +23,8 @@ from openai import OpenAI
 load_dotenv()  # 从项目根目录的 .env 读取配置，放进环境变量（已 export 的同名变量优先）
 client = OpenAI()  # 自动读取环境变量 OPENAI_API_KEY 和 OPENAI_BASE_URL
 MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")  # 在 .env 里改 OPENAI_MODEL；没设置时默认 gpt-4o-mini
+# 思考深度：只有推理模型（gpt-5 系列、o 系列）支持；普通模型（gpt-4o / gpt-4.1）传了会报错，所以留空就不传
+REASONING_EFFORT = os.getenv("OPENAI_REASONING_EFFORT", "").strip()
 
 
 # ---------- 1. 工具：就是普通的 Python 函数 ----------
@@ -76,9 +78,10 @@ TOOLS = [
 def run_agent_turn(messages: list, max_steps: int = 10) -> str:
     for step in range(max_steps):
         # 每次都把【完整的】messages 发过去——模型本身不记得任何东西
-        resp = client.chat.completions.create(
-            model=MODEL, messages=messages, tools=TOOLS  # tool_choice 默认 "auto"：模型自己决定用不用
-        )
+        params = {"model": MODEL, "messages": messages, "tools": TOOLS}  # tool_choice 默认 "auto"：模型自己决定用不用
+        if REASONING_EFFORT:
+            params["reasoning_effort"] = REASONING_EFFORT
+        resp = client.chat.completions.create(**params)
         msg = resp.choices[0].message
 
         # 把模型这次的回复记进历史（包括它"想调用哪些工具"）
