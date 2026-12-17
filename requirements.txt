@@ -1,1 +1,2 @@
 openai>=1.0
+socksio            # 终端设置了 SOCKS 代理（如 Clash 的 ALL_PROXY）时需要
