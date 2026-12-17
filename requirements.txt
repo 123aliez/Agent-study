@@ -1,2 +1,3 @@
 openai>=1.0
+python-dotenv      # 从 .env 文件读取 key 等配置
 socksio            # 终端设置了 SOCKS 代理（如 Clash 的 ALL_PROXY）时需要

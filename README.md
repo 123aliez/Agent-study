@@ -20,9 +20,9 @@
 python3 -m venv .venv            # 建虚拟环境（只需一次）
 source .venv/bin/activate        # 每次新开终端都要执行
 pip install -r requirements.txt
-export OPENAI_API_KEY=你的key
-export OPENAI_BASE_URL=https://你的中转地址/v1   # 用第三方兼容接口时才需要
+cp .env.example .env             # 只需一次，然后编辑 .env 填入 key 和接口地址
 python lesson01_minimal_agent/agent.py
 ```
 
-`OpenAI()` 会自动读取 `OPENAI_API_KEY` 和 `OPENAI_BASE_URL` 这两个环境变量，代码不用改。
+代码启动时会用 `python-dotenv` 读取 `.env`，`OpenAI()` 再从环境变量里拿到 `OPENAI_API_KEY` 和 `OPENAI_BASE_URL`。
+`.env` 已在 `.gitignore` 中，不会被提交；仓库里只放不含真实 key 的模板 `.env.example`。

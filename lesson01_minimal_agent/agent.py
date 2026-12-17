@@ -16,9 +16,11 @@
 import datetime
 import json
 
+from dotenv import load_dotenv
 from openai import OpenAI
 
-client = OpenAI()  # 自动读取环境变量 OPENAI_API_KEY
+load_dotenv()  # 从项目根目录的 .env 读取配置，放进环境变量（已 export 的同名变量优先）
+client = OpenAI()  # 自动读取环境变量 OPENAI_API_KEY 和 OPENAI_BASE_URL
 MODEL = "gpt-4o-mini"  # 换成你账号可用的任意支持 function calling 的模型
 
 
